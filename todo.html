@@ -1,0 +1,35 @@
+<h1>To Do List</h1>
+<input id="input" placeholder="Enter your task:">
+<button id="button" onclick="add()">ADD</button>
+<h2>Your Tasks:</h2>
+<ol id="tasks">
+    <li>your tasks will appear here. Click the completed button when you complete the task.<button onclick="taskdelete(event)">COMPLETED</button></li>
+</ol>
+<script>
+   var input = document.getElementById('input')
+   var tasks = document.getElementById('tasks')
+
+    function add()
+    {
+    var item = document.createElement('li')
+    item.innerHTML = input.value + "<button onclick='taskdelete(event)'>COMPLETED</button>"
+        tasks.append(item)
+
+
+    }
+
+    function taskdelete(event)
+    {
+        event.target.parentElement.remove()
+
+    }
+
+</script>
+<style>
+
+    h1{
+
+        text-align: center;
+    }
+
+</style>
